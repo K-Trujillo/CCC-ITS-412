@@ -234,6 +234,7 @@ func main() {
 	// SSH
 
 	// RDP or however you get into Windows
+	// Honestly I might just skip on out having it go to Windows idc
 
 	//TIP PT 3. Duplication + Send
 
