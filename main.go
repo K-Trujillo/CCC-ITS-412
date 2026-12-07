@@ -180,7 +180,7 @@ func testSSHAuth(url, username, password string, doneChan chan bool) {
 				log.Fatal("Error executing command. ", err)
 			}
 		} else {
-			// Install Linux exe
+			// Install Linux go
 			session, err := sshClient.NewSession()
 			if err != nil {
 				log.Fatal("Failed to create session: ", err)
