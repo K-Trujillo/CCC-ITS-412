@@ -3,6 +3,7 @@ package main
 import (
 	"bufio"
 	_ "bufio"
+	_ "embed"
 	//"errors"
 	"fmt"
 	"log"
@@ -55,9 +56,14 @@ var maxPort = 1024
 var sshPort = 22
 var RDPPort = 455
 
-var urlFilename = "loot/ips.txt"
-var userFilename = "lists/users.txt"
-var pwFilename = "lists/passwords.txt"
+//go:embed loot/ips.txt
+var urlFilename string //string = "loot/ips.txt"
+
+//go:embed lists/users.txt
+var userFilename string //string = "lists/users.txt"
+
+//go:embed lists/passwords.txt
+var pwFilename string //string = "lists/passwords.txt"
 
 var winPathP = "C:\\check\\proceed.txt"
 var linPathP = "/etc/check/proceed.txt"
