@@ -375,7 +375,7 @@ func main() {
 				for urlScanner.Scan() {
 					for usrScanner.Scan() {
 						for pwScanner.Scan() {
-							<-doneChannel
+							<-doneChan
 						}
 					}
 				}
@@ -477,7 +477,7 @@ func main() {
 				for urlScanner.Scan() {
 					for usrScanner.Scan() {
 						for pwScanner.Scan() {
-							<-doneChannel
+							<-doneChan
 						}
 					}
 				}
