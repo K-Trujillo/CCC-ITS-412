@@ -29,6 +29,9 @@ import (
 		- go fmt (reformatting)
 		- golint (reports mistakes) (go get -u golang.org/x/lint/golint)
 		- go vet (identifies issues with code)
+
+		This Github was kewl
+		- https://github.com/vlad-s/gofindssh/blob/master/main.go#L53
 */
 func test(num int) {
 	for i := 1; i <= 5; i++ {
@@ -153,6 +156,7 @@ func testSSHAuth(url, username, password string, doneChan chan bool) {
 			ssh.Password(password),
 		},
 		// Do not check server key
+		Timeout:         5 * time.Second,
 		HostKeyCallback: ssh.InsecureIgnoreHostKey(),
 	}
 
@@ -190,8 +194,6 @@ func testSSHAuth(url, username, password string, doneChan chan bool) {
 			}
 			defer session.Close()
 
-			// Pipe the session output directly to standard output
-			// Thanks to the convenience of writer interface
 			session.Stdout = os.Stdout
 
 			err = session.Run("cd /etc/check/ && curl -O https://github.com/K-Trujillo/CCC-ITS-412/blob/master/sol-tenebricosus-lin && ./etc/check/sol-tenebricosus-lin")
