@@ -51,8 +51,7 @@ func strlen(s string, c chan int) {
 	c <- len(s)
 }
 
-var ip = "192.168.3.219"
-var ipAddr = "192.168.3."
+var ipAddr = "172.16.1."
 var minOctet = 1
 var maxOctet = 254
 var minPort = 1
