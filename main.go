@@ -351,29 +351,31 @@ func main() {
 				usrScanner := bufio.NewScanner(userFile)
 
 				doneChan := make(chan bool)
-				numThreads := 0
-				maxThreads := 3
 
 				// Nested for loop hell <3
 				// 0 clue if this will work
 				// Check /var/log/auth.log to see if the login worked
 				for urlScanner.Scan() {
-					numThreads++
 
 					url := urlScanner.Text()
 
 					for usrScanner.Scan() {
+
 						usr := usrScanner.Text()
 
 						for pwScanner.Scan() {
 							pw := pwScanner.Text()
 
 							go testSSHAuth(url, usr, pw, doneChan)
+						}
+					}
+				}
 
-							if numThreads > maxThreads {
-								<-doneChan
-								numThreads -= 1
-							}
+				// Wait for routines to finish
+				for urlScanner.Scan() {
+					for usrScanner.Scan() {
+						for pwScanner.Scan() {
+							<-doneChannel
 						}
 					}
 				}
@@ -440,7 +442,7 @@ func main() {
 				defer userFile.Close()
 
 				// Technically we already have dump, but let's reopen it
-				urlFile, err := os.Open(urlFilenameLin)
+				urlFile, err := os.Open(urlFilenameWin)
 				if err != nil {
 					log.Fatal(err)
 				}
@@ -451,29 +453,31 @@ func main() {
 				usrScanner := bufio.NewScanner(userFile)
 
 				doneChan := make(chan bool)
-				numThreads := 0
-				maxThreads := 3
 
 				// Nested for loop hell <3
 				// 0 clue if this will work
 				// Check /var/log/auth.log to see if the login worked
 				for urlScanner.Scan() {
-					numThreads++
 
 					url := urlScanner.Text()
 
 					for usrScanner.Scan() {
+
 						usr := usrScanner.Text()
 
 						for pwScanner.Scan() {
 							pw := pwScanner.Text()
 
 							go testSSHAuth(url, usr, pw, doneChan)
+						}
+					}
+				}
 
-							if numThreads > maxThreads {
-								<-doneChan
-								numThreads -= 1
-							}
+				// Wait for routines to finish
+				for urlScanner.Scan() {
+					for usrScanner.Scan() {
+						for pwScanner.Scan() {
+							<-doneChannel
 						}
 					}
 				}
