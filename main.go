@@ -3,7 +3,7 @@ package main
 import (
 	"bufio"
 	_ "bufio"
-	"errors"
+	//"errors"
 	"fmt"
 	"log"
 	"net"
@@ -41,10 +41,6 @@ type MyError string
 
 func (e MyError) Error() string {
 	return string(e)
-}
-
-func errorHandler(er any) error {
-	return errors.New("something bad happened here, check this out: " + er.(string))
 }
 
 func strlen(s string, c chan int) {
@@ -302,10 +298,6 @@ func main() {
 			// Write ports to file
 			dumpFile, err := os.Create(urlFilename)
 			if err != nil {
-				err := errorHandler(err)
-				if err != nil {
-					return
-				}
 				log.Fatal(err)
 			}
 			log.Println(dumpFile)
